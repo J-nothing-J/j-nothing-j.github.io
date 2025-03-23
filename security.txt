@@ -1,0 +1,4 @@
+Contact: mailto:sec@asixc.me
+Expires: 2025-12-31T05:59:00.000Z
+Encryption: https://asixc.me/pgp_keys
+Preferred-Languages: th, en

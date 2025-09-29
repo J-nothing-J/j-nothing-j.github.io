@@ -8,10 +8,11 @@ Testing-Scope: Website "evernorth.dev, asixc.me"
 Testing-Window: Whenever you went.
 Testing-Types: SQLi, XSS, SSTI, NoSQLi, XXE, Command Injection, Format String, LDAP Injection, Auth Bypass, 2FA Bypass, IDOR, SAML Testing, JWT Testing, OAuth Testing, Session Testing, CSRF, SSRF, HTTP Response Splitting, HTTP Parameter Pollution, HTTP Request Smuggling, DDoS, Bruteforce, Open Redirect, File Inclusion, RCE, Path Traversal, Race Condition
 
-Security-Contact: mailto:sec@asixc.me
-PGP Pubilc Key : https://asixc.me/pgp_keys
+Security-Contact: mailto:sec@evernorth.dev
+PGP Pubilc Key : https://evernorth.dev/pgp_keys
 
 Responsible-Disclosure: 7
 
 Message: "Unauthorized hacking is not cool. Please Follow testing rules. I hope you know what you cook." UwU
 Legal-Notice: "Unauthorized access or hacking is illegal. Please adhere to authorized testing procedures only."
+

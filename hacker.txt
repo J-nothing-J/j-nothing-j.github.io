@@ -13,7 +13,6 @@ PGP Pubilc Key : https://evernorth.dev/pgp_keys
 
 Responsible-Disclosure: 7
 
-Message: "Unauthorized hacking is not cool. Please Follow testing rules. I hope you know what you cook." UwU
 Legal-Notice: "Unauthorized access or hacking is illegal. Please adhere to authorized testing procedures only."
 
 

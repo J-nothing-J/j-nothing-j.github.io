@@ -1,0 +1,329 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --font-sans: 'Space Grotesk', 'Google Sans', 'Prompt', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Google Sans', monospace;
+  --brutal-black: #111111;
+  --brutal-white: #ffffff;
+  --brutal-accent: #fed1dc;
+  --brutal-bg-light: #f5f5f0;
+  --brutal-bg-dark: #0a0a0a;
+  --focus-ring: #005fcc;
+  --focus-ring-shadow: rgba(0, 95, 204, 0.2);
+  --safe-accent: #123b5a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--brutal-bg-light);
+  color: var(--brutal-black);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  overflow-x: hidden;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #000000;
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--focus-ring-shadow);
+}
+
+.dark body {
+  background-color: var(--brutal-bg-dark);
+  color: var(--brutal-white);
+}
+
+/* Neo-Brutalist Box Shadows */
+.brutal-card {
+  border: 2.5px solid var(--brutal-black);
+  background-color: #ffffff;
+  box-shadow: 4px 4px 0px 0px var(--brutal-black);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dark .brutal-card {
+  border-color: #ffffff;
+  background-color: #141414;
+  box-shadow: 4px 4px 0px 0px #ffffff;
+}
+
+.brutal-card-lg {
+  border: 3px solid var(--brutal-black);
+  background-color: #ffffff;
+  box-shadow: 6px 6px 0px 0px var(--brutal-black);
+}
+
+.dark .brutal-card-lg {
+  border-color: #ffffff;
+  background-color: #141414;
+  box-shadow: 6px 6px 0px 0px #ffffff;
+}
+
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border: 2.5px solid var(--brutal-black);
+  background-color: #ffffff;
+  color: var(--brutal-black);
+  box-shadow: 3px 3px 0px 0px var(--brutal-black);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.brutal-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px 0px var(--brutal-black);
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px var(--brutal-black);
+}
+
+.dark .brutal-btn {
+  border-color: #ffffff;
+  background-color: #1f1f1f;
+  color: #ffffff;
+  box-shadow: 3px 3px 0px 0px #ffffff;
+}
+
+.dark .brutal-btn:hover {
+  box-shadow: 4px 4px 0px 0px #ffffff;
+}
+
+.dark .brutal-btn:active {
+  box-shadow: 1px 1px 0px 0px #ffffff;
+}
+
+/* Primary Accent Buttons */
+.brutal-btn-primary {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.brutal-btn-primary:hover {
+  background-color: #1f1f1f;
+}
+
+.dark .brutal-btn-primary {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.dark .brutal-btn-primary:hover {
+  background-color: #e5e5e5;
+}
+
+/* Yellow Accent Buttons */
+.brutal-btn-accent {
+  background-color: var(--brutal-accent);
+  color: #000000;
+  border-color: #000000;
+}
+
+.dark .brutal-btn-accent {
+  background-color: var(--brutal-accent);
+  color: #000000;
+  border-color: #ffffff;
+  box-shadow: 3px 3px 0px 0px #ffffff;
+}
+
+/* Danger / Delete button */
+.brutal-btn-danger {
+  background-color: #ff4747;
+  color: #ffffff;
+}
+
+.dark .brutal-btn-danger {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+/* Badges & Tags */
+.brutal-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border: 2px solid var(--brutal-black);
+  box-shadow: 2px 2px 0px 0px var(--brutal-black);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dark .brutal-badge {
+  border-color: #ffffff;
+  box-shadow: 2px 2px 0px 0px #ffffff;
+}
+
+/* Neo-Brutalist Form Inputs */
+.brutal-input {
+  width: 100%;
+  border: 2.5px solid var(--brutal-black);
+  background-color: #ffffff;
+  color: #000000;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-weight: 500;
+  box-shadow: 3px 3px 0px 0px var(--brutal-black);
+  outline: none;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.brutal-input:focus {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px 0px var(--brutal-accent);
+  border-color: #000000;
+}
+
+.dark .brutal-input {
+  border-color: #ffffff;
+  background-color: #171717;
+  color: #ffffff;
+  box-shadow: 3px 3px 0px 0px #ffffff;
+}
+
+.dark .brutal-input:focus {
+  box-shadow: 4px 4px 0px 0px var(--brutal-accent);
+  border-color: #ffffff;
+}
+
+/* Native Dialog & Backdrop */
+dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 95vw;
+  max-height: 95vh;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+dialog[open] {
+  animation: dialog-appear 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dialog-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Timeline Vertical Line */
+.timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  width: 4px;
+  background: var(--brutal-black);
+}
+
+.dark .timeline-line {
+  background: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .timeline-line-center {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Dot Grid Background Pattern */
+.bg-grid-pattern {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.18) 1.5px, transparent 1.5px);
+}
+
+.dark .bg-grid-pattern {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.18) 1.5px, transparent 1.5px);
+}
+
+/* Custom Brutalist Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-left: 2px solid #000;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-left: 2px solid #fff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000;
+  border: 1px solid #fff;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #fff;
+  border: 1px solid #000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brutal-accent);
+}
+
+/* Sticky sidebar active link styling */
+.nav-link.active {
+  background-color: #000000;
+  color: #ffffff !important;
+  box-shadow: 3px 3px 0px 0px #000000;
+}
+
+.dark .nav-link.active {
+  background-color: #ffffff;
+  color: #000000 !important;
+  box-shadow: 3px 3px 0px 0px #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

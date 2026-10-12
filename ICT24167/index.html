@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JUSTJAY WPortfolio</title>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ywcrmrdl5r");
+  </script>
+<link
+  rel="icon"
+  type="image/svg+xml"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ctext x='18' y='70' font-size='65' font-weight='900' fill='%23fed1dc'%3E%40%3C/text%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['JetBrains Mono', 'Google Sans', 'monospace']
+          },
+          colors: {
+            brutal: {
+              black: '#0d0d0d',
+              white: '#ffffff',
+              accent: '#fed1dc',
+              bgLight: '#f5f5f0',
+              bgDark: '#0a0a0a'
+            }
+          },
+          borderWidth: {
+            '2.5': '2.5px',
+            '3': '3px',
+            '4': '4px'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Neo-Brutalist CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-[#f5f5f0] text-[#0d0d0d] dark:bg-[#0a0a0a] dark:text-[#ffffff] min-h-screen flex flex-col md:flex-row antialiased">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Assignment-only splash notice -->
+  <div id="assignmentSplash" class="fixed inset-0 z-[60] flex items-center justify-center bg-[#f5f5f0]/95 dark:bg-[#0a0a0a]/95 p-5" role="dialog" aria-modal="true" aria-labelledby="assignmentSplashTitle">
+    <div class="brutal-card-lg w-full max-w-xl bg-white dark:bg-[#141414] p-6 sm:p-10 text-center">
+      <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center border-3 border-black bg-[#123b5a] text-3xl text-white dark:border-white" aria-hidden="true">📢</div>
+      <p class="mb-2 font-mono text-xs font-bold uppercase text-neutral-500">Website Notice</p>
+      <h1 id="assignmentSplashTitle" class="text-2xl font-black uppercase tracking-tight sm:text-4xl">ใช้สำหรับส่งงานวิชา ICT24167 เท่านั้น</h1>
+      <p class="mt-3 text-sm font-medium text-neutral-600 dark:text-neutral-300">This website is created for ICT24167 course submission only.</p>
+      <button id="assignmentSplashContinue" type="button" class="brutal-btn brutal-btn-primary mt-7 px-6 py-3 font-black">รับทราบ / Continue</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container (Fixed Top-Right) -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col items-end pointer-events-none max-w-sm w-full px-4" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Mobile Top Bar (Visible only on < md screens) -->
+  <header class="md:hidden sticky top-0 z-30 bg-[#ffffff] dark:bg-[#141414] border-b-2.5 border-black dark:border-white px-4 py-3 flex items-center justify-between shadow-[0_3px_0px_0px_#000] dark:shadow-[0_3px_0px_0px_#fff]">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-black text-[#fed1dc] border-2 border-black dark:border-white flex items-center justify-center font-black text-sm">
+        @
+      </div>
+      <div>
+        <h1 class="font-black text-sm tracking-tight">JATENIPHAT U.</h1>
+        <p class="text-[10px] font-mono text-neutral-500 font-bold uppercase">เจตนิพัทธ์ อ.</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="langToggleBtnMobile" class="brutal-btn text-xs py-1 px-2 font-mono" aria-label="Toggle language">
+        <span>🇺🇸</span> <span>EN</span>
+      </button>
+      <button id="themeToggleBtnMobile" class="brutal-btn text-xs py-1 px-2" aria-label="Toggle dark mode">
+        🌙
+      </button>
+      <button id="mobileMenuBtn" class="brutal-btn p-1.5" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileSidebar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Drawer (Offcanvas) -->
+  <div id="mobileSidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-[#ffffff] dark:bg-[#141414] border-r-3 border-black dark:border-white transform -translate-x-full transition-transform duration-200 md:hidden flex flex-col justify-between p-5 overflow-y-auto" aria-hidden="true" aria-label="Mobile navigation">
+    <div>
+      <div class="flex items-center justify-between border-b-2 border-black dark:border-white pb-4 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="brutal-badge bg-[#fed1dc] text-black font-black text-xs">@</span>
+          <span class="font-black text-sm">JATENIPHAT U.</span>
+        </div>
+        <button id="closeMobileSidebarBtn" class="brutal-btn px-2 py-0.5 text-lg font-black" aria-label="Close navigation menu">&times;</button>
+      </div>
+      <nav class="space-y-2">
+        <a href="#hero" class="block p-2.5 font-bold border-2 border-black dark:border-white hover:bg-[#fed1dc] hover:text-black transition">👤 ข้อมูลส่วนตัว</a>
+        <a href="#education" class="block p-2.5 font-bold border-2 border-black dark:border-white hover:bg-[#fed1dc] hover:text-black transition">🎓 ประวัติการศึกษา</a>
+        <a href="#skills" class="block p-2.5 font-bold border-2 border-black dark:border-white hover:bg-[#fed1dc] hover:text-black transition">🛠️ ทักษะ (Skills)</a>
+        <a href="#experience" class="block p-2.5 font-bold border-2 border-black dark:border-white hover:bg-[#fed1dc] hover:text-black transition">💼 ประสบการณ์ทำงาน</a>
+        <a href="#projects" class="block p-2.5 font-bold border-2 border-black dark:border-white hover:bg-[#fed1dc] hover:text-black transition">📁 ผลงานของฉัน</a>
+         <!--  <a href="#certifications" class="block p-2.5 font-bold border-2 border-black dark:border-white hover:bg-[#fed1dc] hover:text-black transition">💻 การฝึกอบรม & ใบรับรอง</a> -->
+      </nav>
+    </div>
+  </div>
+
+  <!-- [NAV LAYOUT 1]: Sticky Left Vertical Sidebar (Desktop) -->
+  <aside class="hidden md:flex flex-col justify-between w-72 lg:w-80 h-screen sticky top-0 bg-[#ffffff] dark:bg-[#141414] border-r-3 border-black dark:border-white p-6 z-20 overflow-y-auto">
+    <div>
+      <!-- Brand & Profile Mini Header -->
+      <div class="border-b-2.5 border-black dark:border-white pb-5 mb-6">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-12 h-12 bg-black dark:bg-[#fed1dc] text-[#fed1dc] dark:text-black border-2 border-black dark:border-white flex items-center justify-center font-black text-xl brutal-card">
+            @
+          </div>
+          <div>
+            <h2 class="font-black text-lg tracking-tight leading-none" data-i18n="navBrand">SPU ICT PORTFOLIO</h2>
+            <p class="text-xs font-mono font-bold text-neutral-600 dark:text-neutral-400 mt-1" data-i18n="navSub">มหาวิทยาลัยศรีปทุม</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="brutal-badge bg-[#fed1dc] text-black font-black text-[11px]" data-i18n="badgeIct">ICT STUDENT @ SPU</span>
+          <span class="text-xs font-mono font-bold text-green-700 dark:text-green-400 flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Active
+          </span>
+        </div>
+      </div>
+
+      <!-- Left Vertical Navigation Menu -->
+      <nav class="space-y-2 text-sm font-bold">
+        <a href="#hero" class="nav-link flex items-center gap-3 p-2.5 border-2 border-black dark:border-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition brutal-card">
+          <span class="text-base">👤</span>
+          <span data-i18n="navHome">ข้อมูลส่วนตัว</span>
+        </a>
+        <a href="#education" class="nav-link flex items-center gap-3 p-2.5 border-2 border-black dark:border-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition brutal-card">
+          <span class="text-base">🎓</span>
+          <span data-i18n="navEducation">ประวัติการศึกษา</span>
+        </a>
+        <a href="#skills" class="nav-link flex items-center gap-3 p-2.5 border-2 border-black dark:border-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition brutal-card">
+          <span class="text-base">🛠️</span>
+          <span data-i18n="navSkills">ทักษะความเชี่ยวชาญ</span>
+        </a>
+        <a href="#experience" class="nav-link flex items-center gap-3 p-2.5 border-2 border-black dark:border-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition brutal-card">
+          <span class="text-base">💼</span>
+          <span data-i18n="navExperience">ประสบการณ์ทำงาน</span>
+        </a>
+        <a href="#projects" class="nav-link flex items-center gap-3 p-2.5 border-2 border-black dark:border-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition brutal-card">
+          <span class="text-base">📁</span>
+          <span data-i18n="navProjects">ผลงานของฉัน</span>
+        </a>
+        <!-- <a href="#certifications" class="nav-link flex items-center gap-3 p-2.5 border-2 border-black dark:border-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition brutal-card">
+          <span class="text-base">💻</span>
+          <span data-i18n="navCerts">การฝึกอบรม & ใบรับรอง</span>
+        </a> -->
+      </nav>
+    </div>
+
+    <!-- Bottom Controls: Language Switch [TH/EN] & Theme Toggle -->
+    <div class="border-t-2.5 border-black dark:border-white pt-5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <button id="langToggleBtn" class="brutal-btn flex-1 py-2 px-3 text-xs gap-2" title="Switch Language [TH / EN]">
+          <span>🇺🇸</span>
+          <span class="font-mono font-bold">EN</span>
+        </button>
+
+        <button id="themeToggleBtn" class="brutal-btn py-2 px-3 text-xs gap-2" title="Toggle Dark/Light Mode">
+          <span>🌙</span>
+          <span class="font-mono font-bold uppercase">Dark</span>
+        </button>
+      </div>
+
+      <!-- Student Status Pill -->
+      <div class="bg-neutral-100 dark:bg-neutral-900 border-2 border-black dark:border-white p-2.5 text-center">
+        <p class="text-[11px] font-mono font-bold text-neutral-600 dark:text-neutral-400" data-i18n="statusBadge">
+          ใช้สำหรับส่งงานวิชา ICT24167 เท่านั้น
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Scroll Area -->
+  <main id="main-content" class="flex-1 min-w-0 p-4 sm:p-6 md:p-10 lg:p-12 space-y-16 md:space-y-24">
+
+    <!-- ========================================== -->
+    <!-- 1. 👤 ข้อมูลส่วนตัว (Personal Details & Hero) -->
+    <!-- ========================================== -->
+    <section id="hero" class="scroll-mt-6">
+      <div class="brutal-card-lg p-6 sm:p-8 md:p-10 relative bg-white dark:bg-[#141414] overflow-hidden">
+        
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Profile Image -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 border-3 border-black dark:border-white bg-neutral-200 dark:bg-neutral-800 shadow-[6px_6px_0px_0px_#000] dark:shadow-[6px_6px_0px_0px_#fff] overflow-hidden">
+              <img id="profileAvatarImg" src="/assets/pic/portrait.webp" alt="Arnon Boonyaporn (AB)" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Student ID / Tech Tag -->
+            <div class="mt-4 flex flex-wrap justify-center gap-2">
+              <span class="brutal-badge bg-black text-white dark:bg-white dark:text-black font-mono">Portrait: 2023/2566</span>
+            </div>
+          </div>
+
+          <!-- Profile Info Details -->
+          <div class="lg:col-span-7 space-y-4">
+            <div>
+              <p class="text-sm font-bold uppercase tracking-widest text-neutral-500 font-mono" data-i18n="greeting">
+                สวัสดีครับ ผมชื่อ:
+              </p>
+              <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight mt-1 flex flex-wrap items-center gap-2">
+                <span id="heroName">อานนท์ บุญญาพร</span>
+                <span id="heroNickname" class="brutal-badge bg-black text-white dark:bg-white dark:text-black text-xl md:text-2xl px-2 py-0.5">AB</span>
+              </h1>
+              <h2 id="heroRole" class="text-base sm:text-lg font-bold text-neutral-700 dark:text-neutral-300 mt-2 font-mono">
+                Senior ICT Student & Full-Stack Developer
+              </h2>
+            </div>
+
+            <p id="heroBio" class="text-sm sm:text-base font-medium leading-relaxed text-neutral-800 dark:text-neutral-200">
+              นักศึกษาชั้นปีที่ 4 คณะเทคโนโลยีสารสนเทศ มหาวิทยาลัยศรีปทุม หลงใหลในการพัฒนา Modern Web Application, ระบบคลาวด์แบบ Serverless และการสร้าง UI/UX สไตล์ Neo-Brutalism ที่มีประสิทธิภาพสูง พร้อมนำทักษะเทคโนโลยีมาแก้ปัญหาจริงในองค์กร
+            </p>
+
+            <!-- Key Metrics Bar (GPAX 3.82, University, Status) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+              <div class="border-2 border-black dark:border-white p-3 bg-neutral-100 dark:bg-neutral-900 brutal-card">
+                <span class="text-[13px] font-mono font-bold uppercase text-neutral-500 block" data-i18n="statGpaxLabel">เกรดเฉลี่ยสะสม</span>
+                <span id="heroGpax" class="text-2xl font-black text-black dark:text-[#fed1dc]">3.82</span>
+                <span id="heroGpaxNote" class="text-[12px] font-bold block text-neutral-600 dark:text-neutral-400">เกียรตินิยมอันดับ 1 (คาดการณ์)</span>
+              </div>
+
+              <div class="border-2 border-black dark:border-white p-3 bg-neutral-100 dark:bg-neutral-900 brutal-card">
+                <span class="text-[13px] font-mono font-bold uppercase text-neutral-500 block" data-i18n="statDegreeLabel">สาขาวิชา</span>
+                <span class="text-base sm:text-lg font-black block">INFOTECH &COMM</span>
+                <span class="text-[14px] font-bold block text-neutral-600 dark:text-neutral-400">เทคโนโลยีสารสนเทศและการสื่อสาร</span>
+              </div>
+
+              <div class="col-span-2 sm:col-span-1 border-2 border-black dark:border-white p-3 bg-neutral-100 dark:bg-neutral-900 brutal-card">
+                <span class="text-[13px] font-mono font-bold uppercase text-neutral-500 block" data-i18n="statStatusLabel">สถานะปัจจุบัน</span>
+                <span class="text-base sm:text-lg font-black block text-green-600 dark:text-green-400">Sophomore.</span>
+                <span class="text-[14px] font-bold block text-neutral-600 dark:text-neutral-400">ปี 2</span>
+              </div>
+            </div>
+
+            <!-- Contact Information Grid -->
+            <div class="pt-3 border-t-2 border-black dark:border-white grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono font-bold">
+              <div class="flex items-center gap-2">
+                <span>📧 อีเมล:</span>
+                <a id="heroEmail" href="mailto:justask-jay@w.evernorth.dev" class="hover:underline text-black dark:text-[#fed1dc]">justask-jay@w.evernorth.dev</a>
+              </div>
+            </div>
+
+            <!-- Call to Actions -->
+            <div class="pt-4 flex flex-wrap items-center gap-3">
+              <a href="mailto:justask-jay@w.evernorth.dev" class="brutal-btn brutal-btn-primary py-2.5 px-5 text-sm" data-i18n="btnContact">
+                ✉️ ติดต่อ
+              </a>
+              <button onclick="window.print()" class="brutal-btn py-2.5 px-5 text-sm" data-i18n="btnResume">
+                📄 พิมพ์ / บันทึก Resume
+              </button>
+              <a id="heroGithub" href="https://github.com/ab-arnon" target="_blank" rel="noopener noreferrer" class="brutal-btn py-2.5 px-4 text-sm" title="GitHub">
+                💻 GitHub
+              </a>
+              <a id="heroLinkedin" href="https://linkedin.com/in/ab-arnon" target="_blank" rel="noopener noreferrer" class="brutal-btn py-2.5 px-4 text-sm" title="LinkedIn">
+                💼 LinkedIn
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. 🎓 ประวัติการศึกษา (Education) -->
+    <!-- ========================================== -->
+    <section id="education" class="scroll-mt-10">
+      <div class="flex items-center justify-between border-b-3 border-black dark:border-white pb-3 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight flex items-center gap-2" data-i18n="eduTitle">
+            🎓 ประวัติการศึกษา
+          </h2>
+          <p class="text-xs sm:text-sm font-medium text-neutral-600 dark:text-neutral-400 mt-1" data-i18n="eduSubtitle">
+            เส้นทางการศึกษาระดับปริญญาตรี ณ มหาวิทยาลัยศรีปทุม (บางเขน)
+          </p>
+        </div>
+        <span class="brutal-badge bg-black text-white dark:bg-white dark:text-black font-mono">B.Sc. ICT</span>
+      </div>
+
+      <!-- Dynamic Education Card Container -->
+      <div id="educationContainer"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. 🛠️ ทักษะ (Skills) -->
+    <!-- ========================================== -->
+    <section id="skills" class="scroll-mt-10">
+      <div class="flex items-center justify-between border-b-3 border-black dark:border-white pb-3 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight flex items-center gap-2" data-i18n="skillsTitle">
+            🛠️ ทักษะ (Skills)
+          </h2>
+          <p class="text-xs sm:text-sm font-medium text-neutral-600 dark:text-neutral-400 mt-1" data-i18n="skillsSubtitle">
+            การ์ดจัดหมวดหมู่ทักษะ 4 หมวด: Programming Languages, Frontend, Backend & Database และ Tools
+          </p>
+        </div>
+        <span class="brutal-badge bg-[#fed1dc] text-black font-mono font-bold">4 DOMAINS</span>
+      </div>
+
+      <!-- 4 Categories Grid -->
+      <div id="skillsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. 💼 ประสบการณ์ทำงาน (Work Experience) -->
+    <!-- ========================================== -->
+    <section id="experience" class="scroll-mt-10">
+      <div class="flex items-center justify-between border-b-3 border-black dark:border-white pb-3 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight flex items-center gap-2" data-i18n="expTitle">
+            💼 ประสบการณ์ทำงาน
+          </h2>
+          <p class="text-xs sm:text-sm font-medium text-neutral-600 dark:text-neutral-400 mt-1" data-i18n="expSubtitle">
+            รูปแบบ Timeline แสดงประวัติงานฝึกงาน และงาน Part-time
+          </p>
+        </div>
+        <span class="brutal-badge bg-black text-white dark:bg-white dark:text-black font-mono">TIMELINE</span>
+      </div>
+
+      <!-- Timeline Container -->
+      <div class="relative border-l-4 border-black dark:border-white ml-3 sm:ml-4 pl-4 sm:pl-6 space-y-6">
+        <div id="experienceTimeline"></div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. My Projects -->
+    <!-- ========================================== -->
+    <section id="projects" class="scroll-mt-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b-3 border-black dark:border-white pb-4 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight flex items-center gap-2" data-i18n="projTitle">
+            📁 ผลงานของฉัน (My Projects)
+          </h2>
+          <p class="text-xs sm:text-sm font-medium text-neutral-600 dark:text-neutral-400 mt-1" data-i18n="projSubtitle">
+            ผลงานพัฒนาเว็บแอปพลิเคชันและโปรเจกต์ระดับโปรดักชัน
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- Dynamic Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. Training & Certifications -->
+    <!-- ========================================== -->
+  <!--   <section id="certifications" class="scroll-mt-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b-3 border-black dark:border-white pb-4 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight flex items-center gap-2" data-i18n="certTitle">
+            💻 การฝึกอบรม & ใบรับรอง (Certifications)
+          </h2>
+          <p class="text-xs sm:text-sm font-medium text-neutral-600 dark:text-neutral-400 mt-1" data-i18n="certSubtitle">
+            การอบรมวิชาชีพ การสอบวัดระดับมาตรฐาน และใบประกาศนียบัตร
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Certifications Grid -->
+ <!--      <div id="certsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t-3 border-black dark:border-white pt-8 pb-12 mt-16 text-center space-y-3">
+      <div class="flex items-center justify-center gap-2">
+        <span class="w-7 h-7 bg-black text-[#fed1dc] border border-black dark:border-white flex items-center justify-center font-black text-xs">@</span>
+        <span class="font-black text-base">JATENIPHAT U.</span>
+      </div>
+      <p class="text-xs font-mono text-neutral-600 dark:text-neutral-400" data-i18n="footerRights">
+        MAKE W/🧡 | COPYRIGHT © 2026 JATENIPHAT UT-TAMAKUL
+      </p>
+      <p class="text-xs font-mono font-bold text-neutral-700 dark:text-neutral-300">
+        WCAG 2.2 Level AA Compliant นะจ่ะ
+      </p>
+      <a href="privacy.html" class="text-xs font-mono font-bold underline hover:text-neutral-500">
+        Privacy Policy / นโยบายความเป็นส่วนตัว
+      </a>
+    </footer>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL: PDF VIEWER (Native <dialog>) -->
+  <!-- ========================================== -->
+  <dialog id="pdfViewerModal" class="p-4 sm:p-6 w-full max-w-4xl h-[90vh]">
+    <div class="brutal-card-lg h-full flex flex-col bg-white dark:bg-[#141414] overflow-hidden">
+      <div class="flex items-center justify-between border-b-2.5 border-black dark:border-white p-4 bg-neutral-100 dark:bg-neutral-900">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📄</span>
+          <h3 id="pdfViewerTitle" class="text-sm sm:text-base font-black uppercase tracking-tight truncate max-w-md" data-i18n="modalPdfViewerTitle">
+            📄 แสดงตัวอย่างไฟล์เอกสาร PDF
+          </h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnOpenPdfNewTab" class="brutal-btn text-xs py-1 px-2.5">
+            ↗️ เปิดแท็บใหม่
+          </button>
+          <button id="btnClosePdfModal" class="brutal-btn px-2.5 py-1 text-base font-black">&times;</button>
+        </div>
+      </div>
+
+      <!-- Embedded PDF Display Frame -->
+      <div class="flex-1 w-full bg-neutral-800 relative">
+        <iframe id="pdfViewerFrame" class="w-full h-full border-none" title="PDF Document Preview"></iframe>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Core Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

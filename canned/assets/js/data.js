@@ -18,7 +18,7 @@ const INITIAL_DATA = {
     email: "justask-jay@w.evernorth.dev",
     github: "https://github.com/j-nothing-j",
     linkedin: "https://linkedin.com/in/jateniphatutk",
-    avatar: "/assets/pic/portrait.webp"
+    avatar: "/canned/assets/pic/portrait.webp"
   },
   
   education: {
@@ -61,6 +61,7 @@ const INITIAL_DATA = {
         { name: "Python"},
         { name: "SQL (SQLite/PostgreSQL)"},
         { name: "PHP"},
+        { name: "Bash / Shell Scripting"},
       ]
     },
     frontend: {
@@ -83,6 +84,7 @@ const INITIAL_DATA = {
       icon: "database",
       items: [
         { name: "Node.js & Express"},
+        { name: "Django (Python)"},
         { name: "Cloudflare Workers & D1 (Edge)"},
         { name: "RESTful API Design"},
         { name: "PostgreSQL / MySQL"},
@@ -90,21 +92,47 @@ const INITIAL_DATA = {
         { name: "Authentication (JWT & OAuth2)"}
       ]
     },
+    networking: {
+      titleTh: "4. เครือข่ายและโทรคมนาคม (Networking & Telecom)",
+      titleEn: "4. Networking & Telecom",
+      icon: "network",
+      items: [
+        { name: "TCP/IP & Subnetting"},
+        { name: "Routing & Switching"},
+        { name: "VLAN"},
+        { name: "Mobile Broadband (LTE/5G)"},
+        { name: "OpenWrt"},
+        { name: "Wireshark"},
+        { name: "Nmap"},
+        { name: "MikroTik RouterOS"},
+        { name: "Amarture Radio (HAM)"},
+        { name: "EMEGENCY Radio Communication (CB/FRS/GMRS)"},
+      ]
+    },
+    iotSecurity: {
+      titleTh: "5. IoT และความปลอดภัย (IoT & Security)",
+      titleEn: "5. IoT & Security",
+      icon: "shield",
+      items: [
+        { name: "Home Assistant OS"},
+        { name: "Zigbee"},
+        { name: "Burp Suite"},
+        { name: "PGP / GPG"},
+      ]
+    },
     tools: {
-      titleTh: "4. เครื่องมือและการทำงาน (Tools & DevOps)",
-      titleEn: "4. Tools & DevOps",
+      titleTh: "6. เครื่องมือและการทำงาน (Tools & DevOps)",
+      titleEn: "6. Tools & DevOps",
       icon: "tool",
       items: [
         { name: "Git"},
+        { name: "GitHub Actions / Pages"},
         { name: "Docker & Podman"},
+        { name: "Linux Environment"},
+        { name: "Proxmox VE"},
+        { name: "VMware vSphere"},
         { name: "Cloudflare Environment"},
         { name: "Postman"},
-        { name: "Linux Environment"},
-        { name: "Brup Suite"},
-        { name: "VMware vSphere"},
-        { name: "Proxmox VE"},
-        { name: "OpenWrt"},
-        { name: "Wireshark"},
       ]
     }
   },
@@ -268,7 +296,7 @@ const TRANSLATIONS = {
 
     // Skills
     skillsTitle: "🛠️ ทักษะความเชี่ยวชาญ (Skills)",
-    skillsSubtitle: "จัดกลุ่ม 4 หมวดหมู่เทคโนโลยีและเครื่องมือที่ใช้งานจริง",
+    skillsSubtitle: "จัดกลุ่ม 6 หมวดหมู่เทคโนโลยีและเครื่องมือที่ใช้งานจริง",
 
     // Experience
     expTitle: "💼 ประสบการณ์ทำงาน (Work Experience)",
@@ -349,7 +377,7 @@ const TRANSLATIONS = {
 
     // Skills
     skillsTitle: "🛠️ Technical Skills",
-    skillsSubtitle: "Categorized into 4 core technology domains",
+    skillsSubtitle: "Categorized into 6 core technology domains",
 
     // Experience
     expTitle: "💼 Work Experience",

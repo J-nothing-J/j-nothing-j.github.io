@@ -350,13 +350,13 @@
     `;
   }
 
-  // 3. Skills (4 Categories)
+  // 3. Skills (every category in INITIAL_DATA.skills, in written order)
   function renderSkills() {
     if (!elements.skillsContainer) return;
     const skills = INITIAL_DATA.skills;
     const isTh = state.lang === 'th';
 
-    const categoryKeys = ['programming', 'frontend', 'backend', 'tools'];
+    const categoryKeys = Object.keys(skills);
     
     elements.skillsContainer.innerHTML = categoryKeys.map(key => {
       const cat = skills[key];
@@ -600,7 +600,7 @@
           <div>
             <!-- Project Image & Fast Image Upload Button -->
             <div class="relative w-full h-48 sm:h-52 bg-neutral-200 dark:bg-neutral-800 border-b-2.5 border-black dark:border-white overflow-hidden">
-              <img src="${proj.image}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='/assets/pic/portrait.webp'">
+              <img src="${proj.image}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='/canned/assets/pic/portrait.webp'">
               <div class="absolute top-2 left-2">
                 <span class="brutal-badge bg-[#123b5a] text-white font-black text-xs">${proj.category}</span>
               </div>${statusHtml}

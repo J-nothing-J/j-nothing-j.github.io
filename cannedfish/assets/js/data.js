@@ -18,7 +18,7 @@ const INITIAL_DATA = {
     email: "justask-jay@w.evernorth.dev",
     github: "https://github.com/j-nothing-j",
     linkedin: "https://linkedin.com/in/jateniphatutk",
-    avatar: "/ICT24167/assets/pic/portrait.webp",
+    avatar: "/assets/pic/portrait.webp"
   },
   
   education: {
@@ -154,23 +154,55 @@ const INITIAL_DATA = {
   projects: [
     {
       id: "proj-1",
+      // Word-origin card shown when hovering / holding the name in the title
+      nameInfo: {
+        term: "Medbay",
+        joiner: "+",
+        parts: [
+          { strong: "Med", faded: "ical", ipa: "/ˈmɛdɪkl/", th: '(เมดิคัล) "การแพทย์" หรือ "เวชกรรม"', en: '"medical": relating to medicine' },
+          { strong: "Bay", faded: "", ipa: "/beɪ/", th: '(เบย์) "มุม" หรือ "อ่าวน้ำ"', en: '"bay": a section or compartment' }
+        ],
+        noteTh: 'รวมกัน = "ห้องพยาบาล" แบบที่ใช้เรียกบนเรือและยานอวกาศ',
+        noteEn: 'Together: "medical bay", the sick bay on a ship or starship'
+      },
       titleTh: "SPU Medbay : ระบบบริหารจัดการห้องพยาบาลอัจฉริยะ",
       titleEn: "SPU Medbay : Smart Campus Health Center Management System",
       category: "Full-Stack",
       descriptionTh: "เว็บแอปพลิเคชันบริหารจัดการห้องพยาบาลอัจฉริยะ ที่ออกแบบและพัฒนาขึ้นจากความต้องการของผู้ใช้งานจริง มุ่งเน้นการแก้ปัญหาและยกระดับคุณภาพชีวิตในการทำงาน ของบุคลากรทางการแพทย์ เปลี่ยนห้องพยาบาล แบบเดิมให้เป็นห้องพยาบาลอัจฉริยะ อย่างเต็มรูปแบบ",
       descriptionEn: "A smart health center management system designed and developed based on real user needs, focusing on solving problems and enhancing the quality of work life for medical staff, transforming traditional health centers into fully intelligent ones.",
       tags: ["Python", "Django", "PostgreSQL", "Docker", "RESTful API", "Smart Campus", "Wellbeing"],
-      image: "https://media.tenor.com/_gfqfXAP08IAAAAM/polish-cow-cow.gif"
+      image: "https://media.tenor.com/_gfqfXAP08IAAAAM/polish-cow-cow.gif",
+      status: "active", // "active" | "completed" | "in-progress" | "prototype" | "paused"
+      period: "2025 - Now", // e.g. "2025" or "2024 – 2025"; empty = hidden
+      owner: "ศูนย์ให้คำปรึกษาสุขภาวะ กลุ่มงานกิจการนักศึกษา มหาวิทยาลัยศรีปทุม"             // e.g. "SPU ICT Dept." or your name; empty = hidden
     },
     {
       id: "proj-2",
+      nameInfo: {
+        term: "AEGIS",
+        layout: "acronym",
+        ipa: "/ˈiːdʒɪs/",
+        parts: [
+          { strong: "A", faded: "dvanced" },
+          { strong: "E", faded: "nvironment" },
+          { strong: "", faded: "for" },
+          { strong: "G", faded: "uardianship," },
+          { strong: "I", faded: "ntelligent" },
+          { strong: "S", faded: "ystem" }
+        ],
+        noteTh: '(อี-จิส) "โล่ของเทพซูส" ในตำนานกรีก หมายถึง "การปกป้องคุ้มครอง"',
+        noteEn: 'The shield of Zeus in Greek myth, meaning "protection" or "guardianship"'
+      },
       titleTh: "SPU AEGIS : โครงการยกระดับสภาพแวดล้อมอัจฉริยะ เพื่อความปลอดภัยของบุคลากรและนักศึกษามหาวิทยาลัยศรีปทุม",
       titleEn: "SPU AEGIS : Advanced Environment for Guardianship, Intelligent System",
       category: "AIOT",
-      descriptionTh: "ระบบต้นแบบสำหรับบริหารจัดการอุปกรณ์อัจฉริยะ เพื่อสนับสนุนด้านความปลอดภัยและการดูแลบุคลากรและนักศึกษาภายในมหาวิทยาลัยศรีปทุม",
+      descriptionTh: "AEGIS : \"Advanced Environment for Guardianship, Intelligent System\" ระบบต้นแบบสำหรับบริหารจัดการอุปกรณ์อัจฉริยะ เพื่อสนับสนุนด้านความปลอดภัยและการดูแลบุคลากรและนักศึกษาภายในมหาวิทยาลัยศรีปทุม",
       descriptionEn: "A prototype system for managing smart devices to support safety and care for staff and students within SPU.",
       tags: ["Linux", "IOT", "Zigbee", "Home Assistant OS", "Emergency Response", "Smart Campus", "Wellbeing"],
-      image: "https://media.tenor.com/x9efZijA7aYAAAAM/fsh-spin.gif"
+      image: "https://media.tenor.com/x9efZijA7aYAAAAM/fsh-spin.gif",
+      status: "active",
+      period: "2026 - Now",
+      owner: "กลุ่มงานกิจการนักศึกษา มหาวิทยาลัยศรีปทุม"
     }
   ],
 
@@ -201,10 +233,17 @@ const TRANSLATIONS = {
     navProjects: "ผลงานของฉัน",
     navCerts: "การฝึกอบรม & ใบรับรอง",
     navContact: "ติดต่อฉัน",
-    badgeIct: "ทื้งไว้ก่อน เดี๋ยวกลับมาใส่",
+    projStatusLabel: "สถานะ",
+    projOwnerLabel: "เจ้าของโปรเจกต์",
+    statusActive: "ใช้งานอยู่",
+    statusCompleted: "เสร็จสมบูรณ์",
+    statusInProgress: "กำลังพัฒนา",
+    statusPrototype: "ต้นแบบ",
+    statusPaused: "พักโครงการ",
+    navStatus: "พร้อมลุยทุกโอกาสและโปรเจกต์ใหม่ๆ ครับผม",
     themeToggle: "โหมดมืด/สว่าง",
     langToggle: "สลับภาษา",
-    statusBadge: "ใช้สำหรับส่งงานวิชา ICT24167 เท่านั้น",
+    statusBadge: "MADE W/ 🧡",
 
     // Hero
     greeting: "สวัสดีครับ ผมชื่อ:",
@@ -258,7 +297,7 @@ const TRANSLATIONS = {
     modalPdfViewerTitle: "📄 แสดงตัวอย่างไฟล์เอกสาร PDF",
 
     // Footer
-    footerRights: "MAKE W/🧡 | COPYRIGHT © 2026 JATENIPHAT UT-TAMAKUL",
+    footerRights: "MAKE W/🧡",
 
 
     // Toast
@@ -275,10 +314,17 @@ const TRANSLATIONS = {
     navProjects: "My Projects",
     navCerts: "Training & Certs",
     navContact: "Contact",
-    badgeIct: "ทื้งไว้ก่อน เดี๋ยวกลับมาใส่",
+    projStatusLabel: "Status",
+    projOwnerLabel: "Project Owner",
+    statusActive: "Active",
+    statusCompleted: "Completed",
+    statusInProgress: "In Development",
+    statusPrototype: "Prototype",
+    statusPaused: "Paused",
+    navStatus: "Open for every opportunity",
     themeToggle: "Dark/Light Mode",
     langToggle: "Switch Language",
-    statusBadge: "For ICT24167 Assignment Only",
+    statusBadge: "MADE W/ 🧡",
 
     // Hero
     greeting: "Greetings, I'm",
@@ -332,7 +378,7 @@ const TRANSLATIONS = {
     modalPdfViewerTitle: "📄 PDF Certificate Preview",
 
     // Footer
-    footerRights: "MAKE W/🧡 |COPYRIGHT © 2026 JATENIPHAT UT-TAMAKUL",
+    footerRights: "MAKE W/🧡",
 
     // Toast
     toastThemeSwitched: "Theme toggled successfully",

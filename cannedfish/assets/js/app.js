@@ -19,8 +19,6 @@
   // --- DOM ELEMENTS ---
   const elements = {
     html: document.documentElement,
-    assignmentSplash: document.getElementById('assignmentSplash'),
-    assignmentSplashContinue: document.getElementById('assignmentSplashContinue'),
     themeToggleBtn: document.getElementById('themeToggleBtn'),
     themeToggleBtnMobile: document.getElementById('themeToggleBtnMobile'),
     langToggleBtn: document.getElementById('langToggleBtn'),
@@ -29,6 +27,9 @@
     mobileSidebar: document.getElementById('mobileSidebar'),
     closeMobileSidebarBtn: document.getElementById('closeMobileSidebarBtn'),
     toastContainer: document.getElementById('toastContainer'),
+    commitInfo: document.getElementById('commitInfo'),
+    commitHash: document.getElementById('commitHash'),
+    commitDate: document.getElementById('commitDate'),
     
     // Profile
     profileAvatarImg: document.getElementById('profileAvatarImg'),
@@ -50,24 +51,6 @@
     btnClosePdfModal: document.getElementById('btnClosePdfModal'),
     btnOpenPdfNewTab: document.getElementById('btnOpenPdfNewTab')
   };
-
-  // --- ASSIGNMENT SPLASH ---
-  function initAssignmentSplash() {
-    if (!elements.assignmentSplash || !elements.assignmentSplashContinue) return;
-
-    const closeSplash = () => {
-      elements.assignmentSplash.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-200');
-      setTimeout(() => elements.assignmentSplash.remove(), 200);
-    };
-
-    elements.assignmentSplashContinue.addEventListener('click', closeSplash);
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && elements.assignmentSplash && !elements.assignmentSplash.classList.contains('pointer-events-none')) {
-        closeSplash();
-      }
-    });
-  }
 
   function setMobileMenuState(isOpen) {
     if (!elements.mobileSidebar || !elements.mobileMenuBtn) return;
@@ -143,6 +126,51 @@
     }
   }
 
+  // --- COMMIT INFO (latest commit on main via GitHub API) ---
+  const REPO = 'J-nothing-J/ict24167';
+  const COMMIT_CACHE_KEY = 'spu_portfolio_commit';
+  const COMMIT_CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+  let commitData = null;
+
+  function renderCommitInfo() {
+    if (!commitData || !elements.commitInfo || !elements.commitHash || !elements.commitDate) return;
+    elements.commitHash.textContent = commitData.sha;
+    elements.commitHash.href = commitData.url;
+    elements.commitDate.dateTime = commitData.date;
+    elements.commitDate.textContent = new Date(commitData.date).toLocaleDateString(
+      state.lang === 'th' ? 'th-TH' : 'en-GB',
+      { day: 'numeric', month: 'short', year: 'numeric' }
+    );
+    elements.commitInfo.classList.remove('hidden');
+  }
+
+  async function loadCommitInfo() {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(COMMIT_CACHE_KEY) || 'null');
+      if (cached && Date.now() - cached.savedAt < COMMIT_CACHE_TTL) {
+        commitData = cached.data;
+        renderCommitInfo();
+        return;
+      }
+
+      const res = await fetch(`https://api.github.com/repos/${REPO}/commits/main`, {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (!res.ok) return;
+      const json = await res.json();
+
+      commitData = {
+        sha: json.sha.slice(0, 7),
+        date: json.commit.committer.date,
+        url: json.html_url
+      };
+      sessionStorage.setItem(COMMIT_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data: commitData }));
+      renderCommitInfo();
+    } catch (err) {
+      // Fail silently: the commit line simply stays hidden.
+    }
+  }
+
   // --- I18N HANDLER ---
   function setLanguage(lang) {
     if (lang !== 'th' && lang !== 'en') return;
@@ -169,6 +197,7 @@
         el.textContent = t[key];
       }
     });
+    renderCommitInfo();
 
     // Update language toggle buttons text
     const langLabel = state.lang === 'th' ? 'EN' : 'TH';
@@ -401,8 +430,136 @@
   }
 
   // 5. Projects Grid
+  const PROJECT_STATUS = {
+    'active':      { key: 'statusActive',     cls: 'bg-[#fed1dc] text-black',   icon: '🟢' },
+    'completed':   { key: 'statusCompleted',  cls: 'bg-green-500 text-black',   icon: '✅' },
+    'in-progress': { key: 'statusInProgress', cls: 'bg-yellow-300 text-black',  icon: '🚧' },
+    'prototype':   { key: 'statusPrototype',  cls: 'bg-blue-300 text-black',    icon: '🧪' },
+    'paused':      { key: 'statusPaused',     cls: 'bg-neutral-300 text-black', icon: '⏸️' }
+  };
+
+  // --- PROJECT NAME TOOLTIP (word-origin card on hover / focus / press-and-hold) ---
+  let nameTooltipEl = null;
+  let activeNameTerm = null;
+
+  function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function wrapNameTerm(title, proj) {
+    const term = proj.nameInfo && proj.nameInfo.term;
+    if (!term) return title;
+    return title.replace(new RegExp(escapeRegExp(term), 'i'), match =>
+      `<button type="button" class="name-term" data-proj-id="${proj.id}" aria-describedby="nameTooltip">${match}</button>`
+    );
+  }
+
+  function buildNameTooltip(info, isTh) {
+    const word = p => `<span>${p.strong}</span>${p.faded ? `<span class="nt-faded">${p.faded}</span>` : ''}`;
+    const note = isTh ? info.noteTh : info.noteEn;
+    let body;
+    if (info.layout === 'acronym') {
+      body = `
+        <div class="nt-head">
+          <div class="nt-word">${info.term}</div>
+          ${info.ipa ? `<div class="nt-ipa">${info.ipa}</div>` : ''}
+        </div>
+        <div class="nt-acro">${info.parts.map(p => `<span>${word(p)}</span>`).join('')}</div>`;
+    } else {
+      body = `<div class="nt-row">${info.parts.map(p => {
+        const meaning = isTh ? p.th : p.en;
+        return `
+          <div class="nt-part">
+            <div class="nt-word">${word(p)}</div>
+            ${p.ipa ? `<div class="nt-ipa">${p.ipa}</div>` : ''}
+            ${meaning ? `<div class="nt-mean">${meaning}</div>` : ''}
+          </div>`;
+      }).join(info.joiner ? `<div class="nt-joiner" aria-hidden="true">${info.joiner}</div>` : '')}</div>`;
+    }
+    return body + (note ? `<p class="nt-note">${note}</p>` : '');
+  }
+
+  function positionNameTooltip() {
+    if (!activeNameTerm || !nameTooltipEl || nameTooltipEl.hidden) return;
+    const margin = 8;
+    const r = activeNameTerm.getBoundingClientRect();
+    const tip = nameTooltipEl.getBoundingClientRect();
+    const left = Math.min(Math.max(margin, r.left), window.innerWidth - tip.width - margin);
+    let top = r.bottom + 10;
+    if (top + tip.height > window.innerHeight - margin) {
+      top = Math.max(margin, r.top - tip.height - 10);
+    }
+    nameTooltipEl.style.left = `${Math.max(margin, left)}px`;
+    nameTooltipEl.style.top = `${top}px`;
+  }
+
+  function showNameTooltip(btn) {
+    if (!nameTooltipEl) return;
+    const proj = INITIAL_DATA.projects.find(p => p.id === btn.dataset.projId);
+    if (!proj || !proj.nameInfo) return;
+    activeNameTerm = btn;
+    nameTooltipEl.innerHTML = buildNameTooltip(proj.nameInfo, state.lang === 'th');
+    nameTooltipEl.hidden = false;
+    positionNameTooltip();
+  }
+
+  function hideNameTooltip() {
+    if (!nameTooltipEl) return;
+    nameTooltipEl.hidden = true;
+    activeNameTerm = null;
+  }
+
+  function initNameTooltip() {
+    nameTooltipEl = document.createElement('div');
+    nameTooltipEl.id = 'nameTooltip';
+    nameTooltipEl.className = 'name-tooltip';
+    nameTooltipEl.setAttribute('role', 'tooltip');
+    nameTooltipEl.hidden = true;
+    document.body.appendChild(nameTooltipEl);
+
+    const grid = elements.projectsGrid;
+    if (!grid) return;
+    const termOf = e => e.target.closest && e.target.closest('.name-term');
+
+    // Mouse hover
+    grid.addEventListener('mouseover', e => {
+      const btn = termOf(e);
+      if (btn && btn !== activeNameTerm) showNameTooltip(btn);
+    });
+    grid.addEventListener('mouseout', e => {
+      const btn = termOf(e);
+      if (btn && !btn.contains(e.relatedTarget) && !btn.matches(':focus-visible')) hideNameTooltip();
+    });
+    // Keyboard focus
+    grid.addEventListener('focusin', e => {
+      const btn = termOf(e);
+      if (btn) showNameTooltip(btn);
+    });
+    grid.addEventListener('focusout', e => {
+      if (termOf(e)) hideNameTooltip();
+    });
+    // Touch / pen: press (or press-and-hold) shows it, tapping anywhere else hides it
+    grid.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse') return;
+      const btn = termOf(e);
+      if (btn) showNameTooltip(btn);
+    });
+    grid.addEventListener('contextmenu', e => {
+      if (termOf(e)) e.preventDefault(); // stop the long-press menu on mobile
+    });
+    document.addEventListener('pointerdown', e => {
+      if (activeNameTerm && !(e.target.closest && e.target.closest('.name-term'))) hideNameTooltip();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') hideNameTooltip();
+    });
+    document.addEventListener('scroll', positionNameTooltip, { passive: true, capture: true });
+    window.addEventListener('resize', positionNameTooltip);
+  }
+
   function renderProjects() {
     if (!elements.projectsGrid) return;
+    hideNameTooltip();
     const isTh = state.lang === 'th';
     const t = TRANSLATIONS[state.lang];
 
@@ -426,6 +583,17 @@
       const desc = isTh ? (proj.descriptionTh || proj.descriptionEn) : (proj.descriptionEn || proj.descriptionTh);
       const tags = Array.isArray(proj.tags) ? proj.tags : (proj.tags || '').split(',').map(s => s.trim()).filter(Boolean);
       const tagsHtml = tags.map(tag => `<span class="brutal-badge text-xs bg-white dark:bg-black font-mono">${tag}</span>`).join(' ');
+      const statusInfo = PROJECT_STATUS[proj.status];
+      const statusText = statusInfo ? t[statusInfo.key] : '';
+      const statusHtml = statusInfo ? `
+              <div class="absolute top-2 right-2">
+                <span class="brutal-badge ${statusInfo.cls} font-black text-xs" aria-label="${t.projStatusLabel}: ${statusText}">${statusInfo.icon} ${statusText}</span>
+              </div>` : '';
+      const metaItems = [
+        proj.period ? `<span>📅 ${proj.period}</span>` : '',
+        proj.owner ? `<span>👤 ${t.projOwnerLabel}: <span class="text-black dark:text-white">${proj.owner}</span></span>` : ''
+      ].filter(Boolean);
+      const periodHtml = metaItems.length ? `<p class="flex flex-col gap-1 text-xs font-mono font-bold text-neutral-500 mb-2">${metaItems.join('')}</p>` : '';
 
       return `
         <div class="brutal-card flex flex-col justify-between overflow-hidden group">
@@ -435,12 +603,13 @@
               <img src="${proj.image}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='/assets/pic/portrait.webp'">
               <div class="absolute top-2 left-2">
                 <span class="brutal-badge bg-[#123b5a] text-white font-black text-xs">${proj.category}</span>
-              </div>
+              </div>${statusHtml}
             </div>
 
             <!-- Project Content -->
             <div class="p-5">
-              <h3 class="text-lg md:text-xl font-black mb-2 tracking-tight">${title}</h3>
+              <h3 class="text-lg md:text-xl font-black mb-2 tracking-tight">${wrapNameTerm(title, proj)}</h3>
+              ${periodHtml}
               <p class="text-sm font-medium text-neutral-700 dark:text-neutral-300 line-clamp-3 mb-4 leading-relaxed">
                 ${desc}
               </p>
@@ -663,11 +832,12 @@
 
   // --- INIT APPLICATION ---
   document.addEventListener('DOMContentLoaded', () => {
-    initAssignmentSplash();
     initTheme();
     applyTranslations();
     renderAll();
     initEventListeners();
+    initNameTooltip();
+    loadCommitInfo();
   });
 
 })();

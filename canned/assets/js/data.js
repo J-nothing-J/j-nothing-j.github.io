@@ -199,7 +199,7 @@ const INITIAL_DATA = {
       descriptionTh: "เว็บแอปพลิเคชันบริหารจัดการห้องพยาบาลอัจฉริยะ ที่ออกแบบและพัฒนาขึ้นจากความต้องการของผู้ใช้งานจริง มุ่งเน้นการแก้ปัญหาและยกระดับคุณภาพชีวิตในการทำงาน ของบุคลากรทางการแพทย์ เปลี่ยนห้องพยาบาล แบบเดิมให้เป็นห้องพยาบาลอัจฉริยะ อย่างเต็มรูปแบบ",
       descriptionEn: "A smart health center management system designed and developed based on real user needs, focusing on solving problems and enhancing the quality of work life for medical staff, transforming traditional health centers into fully intelligent ones.",
       tags: ["Python", "Django", "PostgreSQL", "Docker", "RESTful API", "Smart Campus", "Wellbeing"],
-      image: "https://media.tenor.com/_gfqfXAP08IAAAAM/polish-cow-cow.gif",
+      image: "https://media1.tenor.com/m/_gfqfXAP08IAAAAC/polish-cow-cow.gif",
       status: "active", // "active" | "completed" | "in-progress" | "prototype" | "paused"
       period: "2025 - Now", // e.g. "2025" or "2024 – 2025"; empty = hidden
       owner: "ศูนย์ให้คำปรึกษาสุขภาวะ กลุ่มงานกิจการนักศึกษา มหาวิทยาลัยศรีปทุม"             // e.g. "SPU ICT Dept." or your name; empty = hidden

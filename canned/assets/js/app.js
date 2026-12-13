@@ -127,7 +127,7 @@
   }
 
   // --- COMMIT INFO (latest commit on main via GitHub API) ---
-  const REPO = 'J-nothing-J/ict24167';
+  const REPO = 'J-nothing-J/j-nothing-j.github.io';
   const COMMIT_CACHE_KEY = 'spu_portfolio_commit';
   const COMMIT_CACHE_TTL = 10 * 60 * 1000; // 10 minutes
   let commitData = null;
@@ -600,7 +600,7 @@
           <div>
             <!-- Project Image & Fast Image Upload Button -->
             <div class="relative w-full h-48 sm:h-52 bg-neutral-200 dark:bg-neutral-800 border-b-2.5 border-black dark:border-white overflow-hidden">
-              <img src="${proj.image}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='/canned/assets/pic/portrait.webp'">
+              <img src="${proj.image}" alt="${title}" class="w-full h-full object-cover object-right origin-right group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src='/canned/assets/pic/portrait.webp'">
               <div class="absolute top-2 left-2">
                 <span class="brutal-badge bg-[#123b5a] text-white font-black text-xs">${proj.category}</span>
               </div>${statusHtml}

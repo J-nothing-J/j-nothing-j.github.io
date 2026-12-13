@@ -1,7 +1,7 @@
 /**
  * Portfolio Main Application Logic
  * SPU ICT - Sripatum University
- * Student: Arnon Boonyaporn (AB)
+ * Owner: Jateniphat Ut-Tamakul (JAY)
  */
 
 (function () {
@@ -324,7 +324,7 @@
           <div class="md:col-span-8 space-y-4">
             <div class="flex items-center gap-2">
               <span class="font-bold text-base md:text-lg">🏛️ ${isTh ? edu.institutionTh : edu.institutionEn}</span>
-              <span class="text-sm text-neutral-500 font-mono">(${isTh ? edu.facultyTh : edu.facultyEn})</span>
+              <span class="text-sm text-neutral-500 dark:text-neutral-400 font-mono">(${isTh ? edu.facultyTh : edu.facultyEn})</span>
             </div>
             
             <div>
@@ -593,7 +593,7 @@
         proj.period ? `<span>📅 ${proj.period}</span>` : '',
         proj.owner ? `<span>👤 ${t.projOwnerLabel}: <span class="text-black dark:text-white">${proj.owner}</span></span>` : ''
       ].filter(Boolean);
-      const periodHtml = metaItems.length ? `<p class="flex flex-col gap-1 text-xs font-mono font-bold text-neutral-500 mb-2">${metaItems.join('')}</p>` : '';
+      const periodHtml = metaItems.length ? `<p class="flex flex-col gap-1 text-xs font-mono font-bold text-neutral-500 dark:text-neutral-400 mb-2">${metaItems.join('')}</p>` : '';
 
       return `
         <div class="brutal-card flex flex-col justify-between overflow-hidden group">
@@ -695,7 +695,7 @@
     const title = isTh ? (cert.titleTh || cert.titleEn) : (cert.titleEn || cert.titleTh);
 
     elements.pdfViewerTitle.textContent = `${title} - PDF Preview`;
-    const pdfSrc = cert.pdfUrl || SAMPLE_CERT_PDF;
+    const pdfSrc = cert.pdfUrl;
     elements.pdfViewerFrame.src = pdfSrc;
 
     elements.btnOpenPdfNewTab.onclick = () => {

@@ -1,6 +1,3 @@
-// Sample Minimal Valid Base64 PDF for mock certificate preview
-const SAMPLE_CERT_PDF = "data:application/pdf;base64,JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9LaWRzIFszIDA clocklCi9Db3VudCAxCj4+CmVuZG9iagozIDAgb2JqCjw8Ci9UeXBlIC9QYWdlCi9QYXJlbnQgMiAwIFIKL01lZGlhQm94IFswIDAgNTk1IDg0Ml0KL0NvbnRlbnRzIDQgMCBSCi9SZXNvdXJjZXMgPDwKL0ZvbnQgPDwKL0YxIDUgMCBSCj4+Cj4+Cj4+CmVuZG9iago0IDAgb2JqCjw8Ci9MZW5ndGggMTg5Cj4+CnN0cmVhbQpCVAovRjEgMjQgVGYKNTAgNzUwIFRkCihTRVJQSUZJQ0FURSBPRiBDT01QTEVUSU9OKSBUagowIC00MCBUZAovRjEgMTYgVGYKKFNyaXBhdHVtIFVuaXZlcnNpdHkgLSBJQ1QgUG9ydGZvbGlvIFZlcmlmaWNhdGlvbikgVGoKMCAtdGhpcnR5IFRkCihTdHVkZW50OiBBcm5vbiBCb29ueWFwb3JuICdBQicpIFRqCjAgLTMwIFRkCihDcmVkZW50aWFsIElEOiBDRVJULVNQVS1JQ1QtMjAyNCkgVGoKRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8Ci9UeXBlIC9Gb250Ci9TdWJ0eXBlIC9UeXBlMQovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkCj4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2OCAwMDAwMCBuIAowMDAwMDAwMTI1IDAwMDAwIG4gCjAwMDAwMDAyNDQgMDAwMDAgbiAKMDAwMDAwMDQ4NiAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9TaXplIDYKL1Jvb3QgMSAwIFIKPj4Kc3RhcnR4cmVmCjU3NQolJUVPRg==";
-
 const INITIAL_DATA = {
   profile: {
     nickname: "JAY",
@@ -38,8 +35,8 @@ const INITIAL_DATA = {
       "ได้รับการคัดเลือกเป็นผลงาน ดีเด่น บนเวทีแสดงผลงาน SPU:SIT ICT Showcase",
     ],
     highlightsEn: [
-      "Awarded the 'Gifted' Academic Excellence Scholarship (2025 – Present)",
-      "1st Runner-Up in the SPU Smart Campus Hackathon representing School of IT",
+      "Awarded the 'Gifted' Academic Excellence Scholarship (2026 – Present)",
+      "Selected as an outstanding project at the SPU:SIT ICT Showcase",
     ],
     coursework: [
       "Web Architecture & Full-Stack Development",
@@ -234,19 +231,7 @@ const INITIAL_DATA = {
     }
   ],
 
-  certifications: [
-    {
-      id: "cert-1",
-      titleTh: "Cloudflare Certified Associate: Serverless & Edge Computing",
-      titleEn: "Cloudflare Certified Associate: Serverless & Edge Computing",
-      issuer: "Cloudflare Academy",
-      dateTh: "พ.ย. 2024",
-      dateEn: "Nov 2024",
-      credentialId: "CF-CERT-8849201",
-      pdfUrl: SAMPLE_CERT_PDF,
-      pdfFilename: "Cloudflare_Associate_Certificate.pdf"
-    }
-  ]
+  certifications: []
 };
 
 // UI Translations Dictionary
@@ -275,16 +260,12 @@ const TRANSLATIONS = {
 
     // Hero
     greeting: "สวัสดีครับ ผมชื่อ:",
-    name: "อานนท์ บุญญาพร (AB)",
-    roleTag: "วท.บ. เทคโนโลยีสารสนเทศและการสื่อสาร (ICT) ม.ศรีปทุม",
-    heroBio: "นักศึกษาชั้นปีที่ 4 คณะเทคโนโลยีสารสนเทศ มหาวิทยาลัยศรีปทุม หลงใหลในการพัฒนา Modern Web Application, ระบบคลาวด์แบบ Serverless และการสร้าง UI/UX สไตล์ Neo-Brutalism ที่มีประสิทธิภาพสูง",
     btnContact: "✉️ ติดต่อ",
     btnResume: "📄 ดาวน์โหลด Resume",
     statGpaxLabel: "เกรดเฉลี่ยสะสม (GPAX)",
     statDegreeLabel: "สาขาวิชา",
     statDegreeVal: "ICT ศรีปทุม",
     statStatusLabel: "สถานะ",
-    statStatusVal: "นักศึกษาปี 4",
     statCertLabel: "ใบรับรองมาตรฐาน",
 
     // Education
@@ -356,16 +337,12 @@ const TRANSLATIONS = {
 
     // Hero
     greeting: "Greetings, I'm",
-    name: "JATENIPHAT U.",
-    roleTag: "B.Sc. in ICT @ Sripatum University",
-    heroBio: "Senior ICT student at Sripatum University passionate about Modern Web Applications, Serverless Edge Computing, and high-performance Neo-Brutalist UI/UX. Dedicated to transforming real-world challenges into robust digital solutions.",
     btnContact: "✉️ Get in Touch",
     btnResume: "📄 Download Resume",
     statGpaxLabel: "Cumulative GPAX",
     statDegreeLabel: "Degree Major",
     statDegreeVal: "ICT Sripatum",
     statStatusLabel: "Status",
-    statStatusVal: "Sophomore.",
     statCertLabel: "Certifications",
 
     // Education

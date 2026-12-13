@@ -1,18 +1,37 @@
-# This file defines the security testing boundaries for this website.
-# It specifies what types of security testing are allowed, when they can be performed,
-# and how to responsibly disclose any findings.
+# Security testing policy for evernorth.dev
+# This file says what security testing is allowed on this website,
+# and how to report what you find.
 
-Allow-Pentesting: yes
+Allow-Pentesting: yes, within the scope and rules below
 
-Testing-Scope: Website "evernorth.dev, asixc.me" (No Sub-Domain)
-Testing-Window: Whenever you went.
-Testing-Types: SQLi, XSS, SSTI, NoSQLi, XXE, Command Injection, Format String, LDAP Injection, Auth Bypass, 2FA Bypass, IDOR, SAML Testing, JWT Testing, OAuth Testing, Session Testing, CSRF, SSRF, HTTP Response Splitting, HTTP Parameter Pollution, HTTP Request Smuggling, DDoS, Bruteforce, Open Redirect, File Inclusion, RCE, Path Traversal, Race Condition
+Testing-Scope: The websites evernorth.dev and asixc.me only (no subdomains).
+Out-of-Scope: Infrastructure and services run by other companies, including
+  GitHub / GitHub Pages, Cloudflare, Microsoft (Clarity), Google Fonts,
+  the Tailwind CSS CDN, and Tenor. The site owner cannot give permission to
+  test them. Use their own bug bounty or disclosure programmes instead.
+Testing-Window: Any time.
+Testing-Types: XSS, HTML/content injection, open redirect, clickjacking,
+  security-header and TLS misconfiguration, information disclosure,
+  subdomain takeover, and other issues in the site's own files and code.
+
+Not-Allowed:
+  - Denial of service, load or stress testing, or traffic flooding of any kind.
+  - Brute force or credential stuffing.
+  - Automated scanning at a rate that could slow the site down.
+  - Social engineering, phishing, or physical attacks.
+  - Accessing, changing, or deleting other people's data, or keeping any data
+    you find beyond what you need to show the issue.
+
+Safe-Harbor: If you test in good faith, stay within this scope and these
+  rules, and report what you find privately, the site owner will not take
+  legal action against you for that testing. This permission covers only
+  what the site owner controls.
 
 Security-Contact: mailto:sec@evernorth.dev
-PGP Pubilc Key : https://evernorth.dev/pgp_keys
+PGP-Public-Key: https://evernorth.dev/pgp_keys.html
 
-Responsible-Disclosure: 7
+Responsible-Disclosure: Please report privately first, and wait at least 7 days
+  after reporting before making any details public.
 
-Legal-Notice: "Unauthorized access or hacking is illegal. Please adhere to authorized testing procedures only."
-
-
+Legal-Notice: Testing outside this scope or these rules is not authorised and
+  may be illegal, including under Thailand's Computer-Related Crime Act.

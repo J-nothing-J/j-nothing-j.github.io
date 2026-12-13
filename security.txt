@@ -1,6 +1,6 @@
 Contact: mailto:sec@evernorth.dev
-Expires: 2026-12-31T05:59:00.000Z
-Encryption: https://evernorth.deve/pgp_keys
+Expires: 2027-12-13T00:00:00.000Z
+Encryption: https://evernorth.dev/pgp_keys.html
+Policy: https://evernorth.dev/hacker.txt
 Preferred-Languages: th, en
-
-
+Canonical: https://evernorth.dev/.well-known/security.txt
